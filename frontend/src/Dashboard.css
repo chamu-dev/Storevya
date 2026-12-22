@@ -885,7 +885,13 @@ body {
   outline-offset: 2px;
 }
 
-/* RESPONSIVE: LAPTOP / TABLET */
+
+/* =====================================
+   STOREVYA SELLER DASHBOARD
+   RESPONSIVE DESIGN
+===================================== */
+
+/* LAPTOP / TABLET */
 
 @media (max-width: 1100px) {
   .stats-grid {
@@ -902,7 +908,7 @@ body {
   }
 }
 
-/* RESPONSIVE: SMALL TABLET */
+/* SMALL TABLET */
 
 @media (max-width: 850px) {
   .sidebar {
@@ -929,21 +935,29 @@ body {
   }
 }
 
-/* RESPONSIVE: MOBILE */
+/* MOBILE */
 
 @media (max-width: 700px) {
+
   .dashboard {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
     flex-direction: column;
   }
 
+  /* SIDEBAR */
+
   .sidebar {
     width: 100%;
-    min-width: 100%;
+    min-width: 0;
     min-height: auto;
     padding: 15px;
+    flex-shrink: 0;
   }
 
   .dashboard-logo {
+    text-align: left;
     padding: 5px 5px 15px;
     font-size: 25px;
   }
@@ -955,16 +969,18 @@ body {
   .sidebar nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
+    gap: 8px;
   }
 
   .sidebar nav a {
     width: 100%;
     min-width: 0;
-    min-height: 43px;
+    min-height: 45px;
     padding: 10px;
     font-size: 12px;
     gap: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .sidebar nav a.active {
@@ -972,8 +988,9 @@ body {
   }
 
   .nav-icon {
-    width: 17px;
-    min-width: 17px;
+    width: 18px;
+    min-width: 18px;
+    font-size: 15px;
   }
 
   .sidebar-bottom {
@@ -987,105 +1004,102 @@ body {
 
   .sidebar-bottom button {
     justify-content: center;
-    padding: 11px;
+    text-align: center;
   }
 
+  /* MAIN CONTENT */
+
   .dashboard-main {
-    padding: 20px 15px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 13px;
   }
 
   .dashboard-header {
-    align-items: flex-start;
     flex-direction: column;
-    gap: 15px;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
   }
 
   .page-heading h1 {
-    font-size: 23px;
+    font-size: 22px;
   }
 
   .profile {
-    align-self: flex-end;
+    align-self: flex-start;
   }
 
   .welcome-section {
     flex-direction: column;
     align-items: flex-start;
-    padding: 23px;
+    padding: 20px;
   }
 
   .welcome-section h2 {
-    font-size: 22px;
+    font-size: 21px;
   }
 
-  .stats-grid {
+  /* STATISTICS */
+
+  .stats-grid,
+  .order-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
 
   .stat-card {
-    padding: 18px 14px;
+    padding: 15px 12px;
   }
 
   .stat-card h2 {
-    font-size: 19px;
+    font-size: 18px;
   }
 
+  /* CONTENT */
+
+  .content-card,
+  .analytics-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .section-heading,
   .products-heading {
     align-items: flex-start;
     flex-direction: column;
   }
 
   .product-filters {
-    align-items: stretch;
     flex-direction: column;
+    align-items: stretch;
   }
 
+  .product-filters input,
   .product-filters select {
     width: 100%;
   }
 
-  .content-card,
-  .analytics-card {
-    padding: 18px;
+  /* TABLES */
+
+  .product-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .order-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .dashboard table {
+    min-width: 650px;
   }
 
-  .product-form {
-    padding: 17px;
-  }
-}
+  /* FORMS */
 
-/* RESPONSIVE: SMALL MOBILE */
-
-@media (max-width: 420px) {
-  .dashboard-main {
-    padding: 16px 11px;
-  }
-
-  .stats-grid,
-  .order-stats {
-    grid-template-columns: 1fr;
-  }
-
-  .performance-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .inventory-summary {
-    flex-direction: column;
-  }
-
-  .inventory-summary > div {
-    min-width: 0;
+  .product-form,
+  .settings-section {
+    width: 100%;
+    padding: 16px;
   }
 
   .form-actions {
@@ -1096,274 +1110,18 @@ body {
     width: 100%;
   }
 
-  .content-card,
-  .analytics-card {
-    padding: 15px;
-  }
-}
-
-/* CHANGE PASSWORD */
-
-.settings-section {
-  max-width: 700px;
-  padding: 25px;
-  margin: 25px 0;
-  background: #ffffff;
-  border: 1px solid #e5eaf1;
-  border-radius: 13px;
-}
-
-.settings-section h3 {
-  color: #10233f;
-  font-size: 19px;
-  margin: 0 0 8px;
-}
-
-.settings-section > p {
-  color: #7b8798;
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0 0 18px;
-}
-
-.settings-section .product-form {
-  margin: 0;
-}
-
-.password-field {
-  position: relative;
-}
-
-.password-field input {
-  padding-right: 65px;
-}
-
-.password-toggle {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  border: none;
-  background: transparent;
-  color: #315d86;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.password-toggle:hover {
-  color: #a17a32;
-}
-
-.success-message {
-  color: #278451;
-  background: #e7f7ee;
-  border: 1px solid #c8ead6;
-  padding: 11px 13px;
-  border-radius: 7px;
-  font-size: 13px;
-}
-
-.error-message {
-  color: #bd3d3d;
-  background: #fff0f0;
-  border: 1px solid #f2cccc;
-  padding: 11px 13px;
-  border-radius: 7px;
-  font-size: 13px;
-}
-
-@media (max-width: 700px) {
-  .settings-section {
-    padding: 17px;
-  }
-}
-
-/* =================================
-   STORE VYA UI POLISH
-================================= */
-
-/* Smooth transitions */
-.dashboard a,
-.dashboard button,
-.stat-card,
-.content-card,
-.analytics-card {
-  transition: all 0.2s ease;
-}
-
-/* Improved settings sections */
-.settings-section {
-  box-shadow: 0 4px 18px rgba(16, 35, 63, 0.04);
-}
-
-.settings-section .product-form {
-  background: #f8fafd;
-}
-
-/* Better input focus */
-.dashboard input,
-.dashboard select,
-.dashboard textarea {
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Better button interaction */
-.action-button:active,
-.primary-button:active,
-.secondary-button:active {
-  transform: scale(0.98);
-}
-
-/* Mobile navigation improvement */
-@media (max-width: 700px) {
-  .sidebar nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sidebar nav a {
-    justify-content: flex-start;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .dashboard-header {
-    margin-bottom: 20px;
-  }
-
-  .profile {
-    align-self: flex-start;
-  }
-
-  .settings-section {
-    width: 100%;
-    box-shadow: none;
-  }
-}
-
-/* Very small screens */
-@media (max-width: 360px) {
-  .sidebar nav {
-    grid-template-columns: 1fr;
-  }
+  /* ANALYTICS */
 
   .performance-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
-}
 
-/* MONTHLY REVENUE CHART */
-
-.monthly-chart-section {
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid #e9edf3;
-}
-
-.chart-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.chart-title h3 {
-  color: #10233f;
-  font-size: 17px;
-  margin: 0 0 7px;
-}
-
-.chart-title p {
-  color: #7b8798;
-  font-size: 12px;
-}
-
-.monthly-chart {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 15px;
-  height: 240px;
-  padding-top: 15px;
-}
-
-.chart-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-}
-
-.chart-value {
-  min-height: 25px;
-  color: #7b8798;
-  font-size: 10px;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-.chart-bar-area {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: 100%;
-  height: 165px;
-  background: #f4f6fa;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.chart-bar {
-  width: 55%;
-  min-height: 0;
-  background: linear-gradient(180deg, #e2b85b, #b88b37);
-  border-radius: 7px 7px 0 0;
-  transition: height .4s ease;
-}
-
-.chart-month {
-  margin-top: 10px;
-  color: #536174;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.revenue-comparison {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.revenue-comparison > div {
-  padding: 15px;
-  background: #f4f6fa;
-  border-radius: 9px;
-}
-
-.revenue-comparison small {
-  display: block;
-  color: #7b8798;
-  font-size: 11px;
-  margin-bottom: 8px;
-}
-
-.revenue-comparison strong {
-  color: #10233f;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-
-.revenue-positive {
-  color: #278451 !important;
-}
-
-.revenue-negative {
-  color: #bd3d3d !important;
-}
-
-@media (max-width: 700px) {
   .monthly-chart {
+    grid-template-columns: repeat(6, minmax(55px, 1fr));
     gap: 7px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .chart-value {
@@ -1374,12 +1132,64 @@ body {
     width: 70%;
   }
 
-  .revenue-comparison {
-    grid-template-columns: 1fr;
-  }
-
   .chart-title {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .revenue-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+
+  .dashboard-main {
+    padding: 14px 10px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  .stats-grid,
+  .order-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card {
+    padding: 12px 9px;
+  }
+
+  .stat-card h2 {
+    font-size: 16px;
+  }
+
+  .performance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card,
+  .analytics-card {
+    padding: 13px;
+  }
+
+  .welcome-section {
+    padding: 16px;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+  .sidebar nav {
+    grid-template-columns: 1fr;
+  }
+
+  .performance-grid {
+    grid-template-columns: 1fr;
   }
 }

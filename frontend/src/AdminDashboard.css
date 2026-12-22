@@ -1014,3 +1014,161 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================
+   ADMIN DASHBOARD - MOBILE IMPROVEMENTS
+===================================== */
+
+@media (max-width: 700px) {
+
+    .admin-layout {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        box-sizing: border-box;
+        padding: 16px;
+    }
+
+    .admin-brand {
+        padding: 0 5px 15px;
+    }
+
+    .admin-brand h2 {
+        font-size: 23px;
+    }
+
+    .admin-menu {
+        padding-top: 15px;
+    }
+
+    .admin-menu button {
+        display: flex;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 11px 9px;
+        font-size: 12px;
+    }
+
+    .admin-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .admin-menu-title {
+        grid-column: 1 / -1;
+    }
+
+    .admin-sidebar-bottom {
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+
+    .admin-main {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 18px 12px;
+    }
+
+    .admin-header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 21px;
+    }
+
+    .admin-profile {
+        font-size: 11px;
+    }
+
+    .admin-welcome {
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .admin-welcome h2 {
+        font-size: 18px;
+    }
+
+    .admin-stat-grid,
+    .admin-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-stat-card,
+    .admin-report-stat {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .admin-stat-card > strong,
+    .admin-report-stat h2 {
+        font-size: 18px;
+    }
+
+    .admin-report-card {
+        padding: 15px;
+        min-width: 0;
+    }
+
+    .admin-reports-layout,
+    .admin-reports-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table-wrap,
+    .admin-report-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .admin-order-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-order-search,
+    .admin-filter-select,
+    .admin-reset-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .admin-main {
+        padding: 14px 9px;
+    }
+
+    .admin-stat-card,
+    .admin-report-stat {
+        padding: 11px;
+    }
+
+    .admin-stat-card > strong,
+    .admin-report-stat h2 {
+        font-size: 16px;
+    }
+
+    .admin-welcome {
+        padding: 15px;
+    }
+
+    .admin-modal-body {
+        padding: 12px;
+    }
+}
