@@ -10,6 +10,10 @@ The platform allows sellers to create and manage their digital stores while cust
 
 ![Storevya Homepage](docs/screenshots/homepage.png)
 
+### Marketplace
+
+![Storevya Marketplace](docs/screenshots/marketplace.png)
+
 ---
 
 ## Features
@@ -44,31 +48,32 @@ The platform allows sellers to create and manage their digital stores while cust
 
 ## Technology Stack
 
-**Frontend**
+### Frontend
 
 - React.js
 - Vite
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
-**Backend**
+### Backend
 
 - Node.js
 - Express.js
 - REST API
 
-**Database**
+### Database
 
 - MySQL
 
-**Other Technologies**
+### Tools and Libraries
 
-- JWT Authentication
+- JSON Web Token (JWT)
 - bcryptjs
 - Multer
 - dotenv
-- Git and GitHub
+- Git
+- GitHub
 
 ## Project Structure
 
@@ -88,7 +93,8 @@ Storevya/
 │
 ├── docs/
 │   └── screenshots/
-│       └── homepage.png
+│       ├── homepage.png
+│       └── marketplace.png
 │
 ├── .gitignore
 └── README.md
@@ -111,7 +117,7 @@ Storevya/
 git clone https://github.com/chamu-dev/Storevya.git
 ```
 
-**2. Open the project**
+**2. Navigate to the project**
 
 ```bash
 cd Storevya
@@ -126,9 +132,9 @@ npm install
 
 **4. Configure environment variables**
 
-Create a `.env` file inside the `backend` folder and configure your database credentials and JWT secret.
+Create a `.env` file inside the `backend` folder.
 
-Example:
+Example configuration:
 
 ```env
 DB_HOST=localhost
@@ -140,7 +146,7 @@ PORT=5000
 FRONTEND_URL=http://localhost:5173
 ```
 
-Use your own credentials and never upload your `.env` file to GitHub.
+Use your own database credentials and a secure JWT secret. Never upload your `.env` file to GitHub.
 
 **5. Start the backend**
 
