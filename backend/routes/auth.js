@@ -178,7 +178,7 @@ router.post('/login', (req, res) => {
                     email: user.email,
                     role: user.role
                 },
-                process.env.JWT_SECRET || 'storevya_dev_secret_change_this',
+               process.env.JWT_SECRET,
                 { expiresIn: '1d' }
             )
 
@@ -220,7 +220,7 @@ const verifyToken = (req, res, next) => {
     try {
         const decoded = jwt.verify(
             token,
-            process.env.JWT_SECRET || 'storevya_dev_secret_change_this'
+           process.env.JWT_SECRET
         )
 
         req.user = decoded

@@ -5,9 +5,8 @@ const db = require('../db')
 
 const router = express.Router()
 
-const JWT_SECRET =
-    process.env.JWT_SECRET || 'storevya_dev_secret_change_this'
 
+   const JWT_SECRET = process.env.JWT_SECRET
 const allowedOrderStatuses = [
     'pending',
     'processing',

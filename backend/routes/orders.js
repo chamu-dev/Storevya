@@ -4,8 +4,7 @@ const router = express.Router()
 const db = require('../db')
 const jwt = require('jsonwebtoken')
 
-const JWT_SECRET =
-    process.env.JWT_SECRET || 'storevya_dev_secret_change_this'
+const JWT_SECRET = process.env.JWT_SECRET
 
 const query = (connection, sql, values = []) => {
     return new Promise((resolve, reject) => {

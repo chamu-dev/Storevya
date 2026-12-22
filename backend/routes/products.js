@@ -6,9 +6,7 @@ const upload = require('../middleware/upload')
 
 const router = express.Router()
 
-const JWT_SECRET =
-    process.env.JWT_SECRET || 'storevya_dev_secret_change_this'
-
+const JWT_SECRET = process.env.JWT_SECRET
 // Verify login
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers.authorization
