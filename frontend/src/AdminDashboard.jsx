@@ -1,8 +1,8 @@
-
+import API from './api'
 import { useEffect, useState } from 'react'
 import './AdminDashboard.css'
 
-const API = 'http://localhost:5000/api/admin'
+const ADMIN_API = `${API}/api/admin`
 
 const ORDER_STATUSES = [
     'pending',
@@ -40,7 +40,7 @@ function AdminDashboard({ user, onLogout }) {
     const token = localStorage.getItem('storevya_token')
 
     const request = async (url, options = {}) => {
-        const response = await fetch(`${API}${url}`, {
+const response = await fetch(`${ADMIN_API}${url}`, {
             ...options,
             headers: {
                 Authorization: `Bearer ${token}`,

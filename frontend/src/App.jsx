@@ -1,4 +1,4 @@
-
+import API from './api'
 import { useState } from 'react'
 import './App.css'
 import Dashboard from './Dashboard'
@@ -150,9 +150,8 @@ function App() {
     setIsLoading(true)
 
     const endpoint = isRegister
-      ? 'http://localhost:5000/api/auth/register'
-      : 'http://localhost:5000/api/auth/login'
-
+    ? `${API}/api/auth/register`
+: `${API}/api/auth/login`
     const requestData = isRegister
       ? {
           full_name: fullName,

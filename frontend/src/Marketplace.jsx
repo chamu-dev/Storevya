@@ -1,8 +1,8 @@
-
+import API from './api'
 import { useEffect, useMemo, useState } from 'react'
 import './Marketplace.css'
 
-const API = 'http://localhost:5000'
+
 
 function Marketplace({
   user,

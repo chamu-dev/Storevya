@@ -1,7 +1,7 @@
 
+import API from './api'
 import { useEffect, useState } from 'react'
 import './Dashboard.css'
-
 function Dashboard({
   user,
   onLogout,
@@ -109,7 +109,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        'http://localhost:5000/api/products',
+        `${API}/api/products`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -148,7 +148,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        'http://localhost:5000/api/orders',
+        `${API}/api/orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -178,7 +178,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        'http://localhost:5000/api/products/analytics/top-selling',
+        `${API}/api/products/analytics/top-selling`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -259,7 +259,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        `http://localhost:5000/api/products/${id}`,
+        `${API}/api/products/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -290,7 +290,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        `http://localhost:5000/api/products/${product.id}/status`,
+        `${API}/api/products/${product.id}/status`,
         {
           method: 'PATCH',
           headers: {
@@ -337,8 +337,8 @@ function Dashboard({
 
       const response = await fetch(
         editingId
-          ? `http://localhost:5000/api/products/${editingId}`
-          : 'http://localhost:5000/api/products',
+          ? `${API}/api/products/${editingId}`
+          : `${API}/api/products`,
         {
           method: editingId ? 'PUT' : 'POST',
           headers: {
@@ -378,7 +378,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `${API}/api/orders/${orderId}/status`,
         {
           method: 'PATCH',
           headers: {
@@ -424,7 +424,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/profile',
+        `${API}/api/auth/profile`,
         {
           method: 'PUT',
           headers: {
@@ -500,7 +500,7 @@ function Dashboard({
       const token = localStorage.getItem('storevya_token')
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/change-password',
+        `${API}/api/auth/change-password`,
         {
           method: 'PUT',
           headers: {
@@ -1176,7 +1176,7 @@ function Dashboard({
 
                             {product.image ? (
                               <img
-                                src={`http://localhost:5000/uploads/${product.image}`}
+                                src={`${API}/uploads/${product.image}`}
                                 alt={product.product_name}
                               />
                             ) : (
@@ -1977,3 +1977,5 @@ function Dashboard({
 }
 
 export default Dashboard
+
+

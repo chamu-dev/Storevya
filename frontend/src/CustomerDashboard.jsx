@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import './CustomerDashboard.css'
-
-const API = 'http://localhost:5000'
+import API from './api'
 
 function CustomerDashboard({
     user,

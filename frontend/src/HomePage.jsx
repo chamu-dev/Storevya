@@ -1,8 +1,8 @@
-
+import API from './api'
 import { useEffect, useMemo, useState } from 'react'
 import './HomePage.css'
 
-const API = 'http://localhost:5000'
+
 
 const HERO_IMAGE =
   'https://media-01.creema.net/blog/parts/2001-9ef9d9f3a6654820430c56a049915640.jpg'

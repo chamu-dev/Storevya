@@ -1,6 +1,7 @@
 
+import API from './api'
 import { useEffect, useState } from 'react'
-import './Storefront.css'
+import './Dashboard.css'
 
 function Storefront({ sellerId, storeName = 'Storevya Store' }) {
   const [products, setProducts] = useState([])
@@ -26,7 +27,7 @@ function Storefront({ sellerId, storeName = 'Storevya Store' }) {
   })
 
   const productsUrl =
-    `http://localhost:5000/api/products/public/${sellerId}`
+   `${API}/api/products/public/${sellerId}`
 
   const fetchProducts = async () => {
     try {
@@ -143,7 +144,7 @@ function Storefront({ sellerId, storeName = 'Storevya Store' }) {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/orders/track',
+       `${API}/api/orders/track`,
         {
           method: 'POST',
           headers: {
@@ -184,7 +185,7 @@ function Storefront({ sellerId, storeName = 'Storevya Store' }) {
 
     try {
       const response = await fetch(
-        'http://localhost:5000/api/orders',
+       `${API}/api/orders`,
         {
           method: 'POST',
           headers: {
@@ -570,7 +571,7 @@ function Storefront({ sellerId, storeName = 'Storevya Store' }) {
 
                 {product.image ? (
                   <img
-                    src={`http://localhost:5000/uploads/${product.image}`}
+                  src={`${API}/uploads/${product.image}`}
                     alt={product.product_name}
                   />
                 ) : (
